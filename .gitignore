@@ -1,0 +1,5 @@
+*.gguf
+*.bin
+*.o
+build/
+.DS_Store

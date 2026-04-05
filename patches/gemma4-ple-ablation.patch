@@ -1,0 +1,57 @@
+diff --git a/src/models/gemma4-iswa.cpp b/src/models/gemma4-iswa.cpp
+index 5bddb215d..451fa15e1 100644
+--- a/src/models/gemma4-iswa.cpp
++++ b/src/models/gemma4-iswa.cpp
+@@ -1,4 +1,5 @@
+ #include "models.h"
++#include <cstring>
+ 
+ llm_build_gemma4_iswa::llm_build_gemma4_iswa(const llama_model & model, const llm_graph_params & params) :
+         llm_graph_context(params),
+@@ -20,8 +21,9 @@ llm_build_gemma4_iswa::llm_build_gemma4_iswa(const llama_model & model, const ll
+     auto * inp_attn = build_attn_inp_kv_iswa();
+ 
+     // inp_per_layer shape: [n_embd_per_layer, n_tokens, n_layer]
++    // PLE ablation: set GEMMA4_DISABLE_PLE=1 to skip per-layer embedding entirely
+     ggml_tensor * inp_per_layer = nullptr;
+-    if (model.tok_embd_per_layer) {
++    if (model.tok_embd_per_layer && !getenv("GEMMA4_DISABLE_PLE")) {
+         inp_per_layer = project_per_layer_inputs(inpL, get_per_layer_inputs());
+     }
+ 
+@@ -190,7 +192,33 @@ llm_build_gemma4_iswa::llm_build_gemma4_iswa(const llama_model & model, const ll
+         cur = ggml_add(ctx0, cur, attn_out);
+ 
+         // per-layer embedding
+-        if (inp_per_layer) {
++        // PLE ablation controls:
++        //   GEMMA4_DISABLE_PLE=1        - skip all PLE
++        //   GEMMA4_PLE_STRIDE=N         - apply every Nth layer
++        //   GEMMA4_PLE_HALF=first|last  - apply only on first or last half of layers
++        //   GEMMA4_PLE_SKIP_LAYER=0,1,2 - skip specific layers (comma-separated)
++        bool ple_active = inp_per_layer && !getenv("GEMMA4_DISABLE_PLE");
++        if (ple_active && getenv("GEMMA4_PLE_STRIDE")) {
++            int stride = atoi(getenv("GEMMA4_PLE_STRIDE"));
++            if (stride > 1 && (il % stride) != 0) ple_active = false;
++        }
++        if (ple_active && getenv("GEMMA4_PLE_HALF")) {
++            const char * half = getenv("GEMMA4_PLE_HALF");
++            int mid = n_layer / 2;
++            if (strcmp(half, "first") == 0 && il >= mid) ple_active = false;
++            if (strcmp(half, "last") == 0 && il < mid) ple_active = false;
++        }
++        if (ple_active && getenv("GEMMA4_PLE_SKIP_LAYER")) {
++            // comma-separated list of layers to skip, e.g. "0,1,14,27"
++            char buf[256];
++            strncpy(buf, getenv("GEMMA4_PLE_SKIP_LAYER"), sizeof(buf) - 1);
++            buf[sizeof(buf) - 1] = '\0';
++            char * tok = strtok(buf, ",");
++            while (tok) {
++                if (il == atoi(tok)) { ple_active = false; break; }
++                tok = strtok(nullptr, ",");
++            }
++        }
++        if (ple_active) {
+             ggml_tensor * pe_in = cur;
+             cb(cur, "pe_in", il);
+ 

@@ -1,0 +1,202 @@
+PLE Skip Ablation Battery - Sun Apr  5 07:27:57 PM EEST 2026
+
+=== 2x BEGIN (skip: 0,1) ===
+
+
+
+
+
+
+
+> What is the capital of France? Answer in one sentence.
+
+| [Start thinking]
+Thinking Process:
+3.  **Retrieve the Information:** The capital of France is Paris.
+
+[ Prompt: 323.0 t/s | Generation: 67.9 t/s ]
+
+> 
+
+> 
+
+> 
+
+=== 2x MIDDLE (skip: 13,14) ===
+
+
+
+
+
+
+
+> What is the capital of France? Answer in one sentence.
+
+| [Start thinking]
+Thinking Process:
+2.  **Identify the Information:** The capital of France is Paris.
+
+[ Prompt: 353.8 t/s | Generation: 67.4 t/s ]
+
+> 
+
+> 
+
+> 
+
+=== 2x END (skip: 26,27) ===
+
+
+
+
+
+
+
+> What is the capital of France? Answer in one sentence.
+
+| [Start thinking]
+Thinking Process:
+
+3.  **Retrieve the Information:** The capital of France is Paris.
+
+[ Prompt: 355.2 t/s | Generation: 67.4 t/s ]
+
+> 
+
+> 
+
+
+=== 3x BEGIN (skip: 0,1,2) ===
+
+
+
+
+
+
+
+> What is the capital of France? Answer in one sentence.
+
+| [Start thinking]
+Thinking Process:
+3.  **Retrieve the Information:** The capital of France is Paris.
+
+[ Prompt: 352.6 t/s | Generation: 67.3 t/s ]
+
+> 
+
+> 
+
+> 
+
+=== 3x MIDDLE (skip: 13,14,15) ===
+
+
+
+
+
+
+
+> What is the capital of France? Answer in one sentence.
+
+| [Start thinking]
+Thinking Process:
+2.Recall the answer: The capital of France is Paris.
+[End thinking]
+
+The capital of France is Paris.
+
+[ Prompt: 351.5 t/s | Generation: 67.7 t/s ]
+
+> 
+
+
+=== 3x END (skip: 25,26,27) ===
+
+
+
+
+
+
+
+> What is the capital of France? Answer in one sentence.
+
+| [Start thinking]
+Thinking Process:
+3.  **Retrieve the Information:** The capital of France is Paris.
+5.  **Final Output Generation:** (Paris
+
+[ Prompt: 322.6 t/s | Generation: 67.6 t/s ]
+
+> 
+
+> 
+
+
+=== 1+1+1 (begin+mid+end) (skip: 0,14,27) ===
+
+
+
+
+
+
+
+> What is the capital of France? Answer in one sentence.
+
+| [Start thinking]
+Thinking Process:
+
+3. **Retrieve the Information:** The capital of France is Paris.
+    * *Draft 1:* The capital of France is Paris. (Meets criteria.)
+
+[ Prompt: 354.9 t/s | Generation: 67.7 t/s ]
+
+> 
+
+> 
+
+=== 2+2+2 (6 total) (skip: 0,1,13,14,26,27) ===
+
+
+
+
+
+
+
+> What is the capital of France? Answer in one sentence.
+
+| [Start thinking]
+Thinking Process:
+3.  **Retrieve the Knowledge:** The capital of France is Paris.
+
+[ Prompt: 357.2 t/s | Generation: 67.9 t/s ]
+
+> 
+
+> 
+
+> 
+
+=== 3+3+3 (9 total) (skip: 0,1,2,13,14,15,25,26,27) ===
+
+
+
+
+
+
+
+> What is the capital of France? Answer in one sentence.
+
+| [Start thinking]
+Thinking Process:
+3 Information retrieval: The capital of France is Paris.
+[End thinking]
+
+The capital of France is Paris.
+
+[ Prompt: 329.9 t/s | Generation: 68.4 t/s ]
+
+> 
+
+
+
+=== DONE ===
